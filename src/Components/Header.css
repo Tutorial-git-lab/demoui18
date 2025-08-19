@@ -1,0 +1,55 @@
+/* Smaller nav button style */
+.nav-btn {
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 5px 14px; /* smaller padding */
+  min-width: 70px; /* reduced width */
+  font-size: 0.85rem; /* slightly smaller font */
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+/* Specific button background colors - base */
+.btn-fullstack {
+  background-color: #7b1fa2 !important;
+}
+.btn-projects {
+  background-color: #00796b !important;
+}
+.btn-aws {
+  background-color: #ef6c00 !important;
+}
+
+/* Hover/focus */
+.btn-fullstack:hover,
+.btn-fullstack:focus {
+  background-color: #4a0072 !important;
+  color: #fff !important;
+}
+
+.btn-projects:hover,
+.btn-projects:focus {
+  background-color: #004d40 !important;
+  color: #fff !important;
+}
+
+.btn-aws:hover,
+.btn-aws:focus {
+  background-color: #bf360c !important;
+  color: #fff !important;
+}
+
+/* Hover/focus transform */
+.nav-btn:hover,
+.nav-btn:focus,
+.nav-btn:active {
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  transform: scale(1.05);
+}

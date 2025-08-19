@@ -1,24 +1,411 @@
-import logo from './logo.svg';
-import './App.css';
+import { Route, Routes } from "react-router-dom";
+
+import { useState } from "react";
+import SuperHeader from "./Components/SuperHeader";
+import Header from "./Components/Header";
+import Sidebar from "./Components/Sidebar";
+import LanguagesStatic from "./FullstackStatic/LanguagesStatic";
+import CountryStatic from "./FullstackStatic/CountryStatic";
+import StateStatic from "./FullstackStatic/StateStatic";
+import DistrictStatic from "./FullstackStatic/DistrictStatic";
+import RadioButtonStatic from "./FullstackStatic/RadioButtonStatic";
+import CheckboxStatic from "./FullstackStatic/CheckboxStatic";
+import MultiselectDropdownStatic from "./FullstackStatic/MultiselectDropdownStatic";
+import ImageUploadStatic from "./FullstackStatic/ImageUploadStatic";
+import ExportcsvStatic from "./FullstackStatic/ExportcsvStatic";
+import PaginationStatic from "./FullstackStatic/PaginationStatic";
+import SearchingStatic from "./FullstackStatic/SearchingStatic";
+import Netprojectsetup from "./Dotnet/Netprojectsetup";
+import Netlanguages from "./Dotnet/Netlanguages";
+import Netcountry from "./Dotnet/Netcountry";
+import Netdistrict from "./Dotnet/Netdistrict";
+import Netstate from "./Dotnet/Netstate";
+import Netcheckbox from "./Dotnet/Netcheckbox";
+import Netcqrsdesignpattern from "./Dotnet/Netcqrsdesignpattern";
+import Netrepositorydesignpattern from "./Dotnet/Netrepositorydesignpattern";
+import Netfacebookauth from "./Dotnet/Netfacebookauth";
+import Netgoogleauth from "./Dotnet/Netgoogleauth";
+import Netimageupload from "./Dotnet/Netimageupload";
+import Netjwtauth from "./Dotnet/Netjwtauth";
+import Netlogger from "./Dotnet/Netlogger";
+import Netmicroservices from "./Dotnet/Netmicroservices";
+import Netmultiselectdropdown from "./Dotnet/Netmultiselectdropdown";
+import Netonionarchitecture from "./Dotnet/Netonionarchitecture";
+import Netpagination from "./Dotnet/Netpagination";
+import Netquestions from "./Dotnet/Netquestions";
+import Netexportcsv from "./Dotnet/Netexportcsv";
+import Netradiobutton from "./Dotnet/Netradiobutton";
+import Netsearching from "./Dotnet/Netsearching";
+import AuthenticationStatic from "./FullstackStatic/AuthenticationStatic";
+import Array from "./DSA/Array";
+import Arraylist from "./DSA/Arraylist";
+import List from "./DSA/List";
+import Hashmap from "./DSA/Hashmap";
+import Dictionary from "./DSA/Dictionary";
+import Hashtable from "./DSA/Hashtable";
+import Binarysearch from "./DSA/Binarysearch";
+import Linearsearch from "./DSA/Linearsearch";
+import Quicksort from "./DSA/Quicksort";
+import Linkedlist from "./DSA/Linkedlist";
+import Dsaquestions from "./DSA/Dsaquestions";
+import Selectionsort from "./DSA/Selectionsort";
+import Sqlcrud from "./SQL/Sqlcrud";
+import Sqljoins from "./SQL/Sqljoins";
+import Sqlstoredprocedure from "./SQL/Sqlstoredprocedure";
+import Sqlfunctions from "./SQL/Sqlfunctions";
+import Sqlacid from "./SQL/Sqlacid";
+import Sqlindexing from "./SQL/Sqlindexing";
+import Sqlnormalization from "./SQL/Sqlnormalization";
+import Sqlqueriescommands from "./SQL/Sqlqueriescommands";
+import Sqlprofiler from "./SQL/Sqlprofiler";
+import Sqltrigger from "./SQL/Sqltrigger";
+import Sqlcursor from "./SQL/Sqlcursor";
+import Sqlquestions from "./SQL/Sqlquestions";
+import Awsaccountsetup from "./AWS/Awsaccountsetup";
+import Awsiam from "./AWS/Awsiam";
+import Awsectwoinstance from "./AWS/Awsectwoinstance";
+import Awsthreebucket from "./AWS/Awsthreebucket";
+import Awslambda from "./AWS/Awslambda";
+import Awsdynamodb from "./AWS/Awsdynamodb";
+import Awsvpc from "./AWS/Awsvpc";
+import Awscloudwatch from "./AWS/Awscloudwatch";
+import Awsquestions from "./AWS/Awsquestions";
+import Amplify from "./DevOps/Amplify";
+import CicdpipelinesReact from "./DevOps/CicdpipelinesReact";
+import CicdpipelinesNext from "./DevOps/CicdpipelinesNext";
+import CicdpipelinesNode from "./DevOps/CicdpipelinesNode";
+import CicdpipelinesNetCore from "./DevOps/CicdpipelinesNetCore";
+import Jenkins from "./DevOps/Jenkins";
+import Docker from "./DevOps/Docker";
+import Kubernetes from "./DevOps/Kubernetes";
+import Ansible from "./DevOps/Ansible";
+import Terraform from "./DevOps/Terraform";
+import Monitoring from "./DevOps/Monitoring";
+import Github from "./DevOps/Github";
+import Devopsquestions from "./DevOps/Devopsquestions";
+import Reactprojectsetup from "./React/Reactprojectsetup";
+import Reactlanguages from "./React/Reactlanguages";
+import Reactcountry from "./React/Reactcountry";
+import Reactstate from "./React/Reactstate";
+import Reactdistrict from "./React/Reactdistrict";
+import Reactmultiselectdropdown from "./React/Reactmultiselectdropdown";
+import Reactradiobutton from "./React/Reactradiobutton";
+import Reactcheckbox from "./React/Reactcheckbox";
+import Reactimageupload from "./React/Reactimageupload";
+import Reactsearching from "./React/Reactsearching";
+import Reactpagination from "./React/Reactpagination";
+import Reactjwtauth from "./React/Reactjwtauth";
+import Reactlocalstorage from "./React/Reactlocalstorage";
+import Reactzustand from "./React/Reactzustand";
+import Reactredux from "./React/Reactredux";
+import Reactreducer from "./React/Reactreducer";
+import Reactquestions from "./React/Reactquestions";
 
 function App() {
+  const [activeMenu, setActiveMenu] = useState("Fullstack");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <>
+      {/* Header Section */}
+      <div style={{ position: "sticky", top: 0, zIndex: 1000 }}>
+        <SuperHeader />
+        <Header setActiveMenu={setActiveMenu} />
+      </div>
+
+      {/* Sidebar + Main Content */}
+      <div
+        className="d-flex"
+        style={{ height: "calc(100vh - 100px)", overflow: "hidden" }}
+      >
+        {/* Sidebar with fixed width */}
+        <div
+          style={{
+            width: "250px",
+            minWidth: "250px",
+            height: "100%",
+            overflowY: "auto",
+          }}
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          <Sidebar activeMenu={activeMenu} />
+        </div>
+
+        {/* Main Content */}
+        <div
+          className="flex-grow-1 p-4"
+          style={{ height: "100%", overflowY: "auto" }}
+        >
+          <Routes>
+            {/* Super Admin */}
+            {/* <Route path="/role" element={<Role />} />
+            <Route path="/user" element={<User />} />
+            <Route path="/userrole" element={<UserRole />} /> */}
+            {/* Projects */}
+            {/* <Route path="/smarthouseproject" element={<SmartHouseProject />} />
+            <Route path="/smartjobsproject" element={<SmartJobsProject />} />
+            <Route
+              path="/employeepayrollproject"
+              element={<EmployeePayrollProject />}
+            />
+            <Route
+              path="/attendanceportalproject"
+              element={<AttendancePortalProject />}
+            />
+            <Route path="/ecommerceproject" element={<EcommerceProject />} />
+            <Route
+              path="/digitallibraryproject"
+              element={<DigitalLibraryProject />}
+            />
+            <Route
+              path="/smartcaregiverproject"
+              element={<SmartCaregiverProject />}
+            /> */}
+            {/* Fulstack Static */}
+            <Route path="/languagestatic" element={<LanguagesStatic />} />
+            <Route path="/countrystatic" element={<CountryStatic />} />
+            <Route path="/statestatic" element={<StateStatic />} />
+            <Route path="/districtstatic" element={<DistrictStatic />} />
+            <Route path="/radiobuttonstatic" element={<RadioButtonStatic />} />
+            <Route path="/checkboxstatic" element={<CheckboxStatic />} />
+            <Route
+              path="/multiselectdropdownstatic"
+              element={<MultiselectDropdownStatic />}
+            />
+            <Route path="/imageuploadstatic" element={<ImageUploadStatic />} />
+            <Route path="/exportcsvstatic" element={<ExportcsvStatic />} />
+            <Route
+              path="/authenticationstatic"
+              element={<AuthenticationStatic />}
+            />
+            <Route path="/paginationstatic" element={<PaginationStatic />} />
+            <Route path="/searchingstatic" element={<SearchingStatic />} />
+            <Route path="/netprojectsetup" element={<Netprojectsetup />} />
+            <Route path="/netlanguages" element={<Netlanguages />} />
+            <Route path="/netcountry" element={<Netcountry />} />
+            <Route path="/netdistrict" element={<Netdistrict />} />
+            <Route path="/netstate" element={<Netstate />} />
+            <Route path="/netcheckbox" element={<Netcheckbox />} />
+            <Route
+              path="/netcqrsdesignpattern"
+              element={<Netcqrsdesignpattern />}
+            />
+            <Route
+              path="/netrepositorydesignpattern"
+              element={<Netrepositorydesignpattern />}
+            />
+            <Route path="/netfacebookauth" element={<Netfacebookauth />} />
+            <Route path="/netgoogleauth" element={<Netgoogleauth />} />
+            <Route path="/netimageupload" element={<Netimageupload />} />
+            <Route path="/netjwtauth" element={<Netjwtauth />} />
+            <Route path="/netlogger" element={<Netlogger />} />
+            <Route path="/netmicroservices" element={<Netmicroservices />} />
+            <Route
+              path="/netmultiselectdropdown"
+              element={<Netmultiselectdropdown />}
+            />
+            <Route
+              path="/netonionarchitecture"
+              element={<Netonionarchitecture />}
+            />
+            <Route path="/netpagination" element={<Netpagination />} />
+            <Route path="/netexportcsv" element={<Netexportcsv />} />
+            <Route path="/netradiobutton" element={<Netradiobutton />} />
+            <Route path="/netsearching" element={<Netsearching />} />
+            <Route path="/netquestions" element={<Netquestions />} />
+            <Route path="/array" element={<Array />} />
+            <Route path="/arraylist" element={<Arraylist />} />
+            <Route path="/list" element={<List />} />
+            <Route path="/hashmap" element={<Hashmap />} />
+            <Route path="/dictionary" element={<Dictionary />} />
+            <Route path="/hashtable" element={<Hashtable />} />
+            <Route path="/binarysearch" element={<Binarysearch />} />
+            <Route path="/linearsearch" element={<Linearsearch />} />
+            <Route path="/quicksort" element={<Quicksort />} />
+            <Route path="/selectionsort" element={<Selectionsort />}></Route>
+            <Route path="/linkedlist" element={<Linkedlist />} />
+            <Route path="/dsaquestions" element={<Dsaquestions />} />
+            {/* <Route path="/javaprojectsetup" element={<Javaprojectsetup />} />
+            <Route path="/javalanguage" element={<Javalanguages />} />
+            <Route path="/javacountry" element={<Javacountry />} />
+            <Route path="/javadistrict" element={<Javadistrict />} />
+            <Route path="/javacheckbox" element={<Javacheckbox />} />
+            <Route
+              path="/javacqrsdesignpattern"
+              element={<Javacqrsdesignpattern />}
+            />
+            <Route path="/javastate" element={<Javastate />} />
+            <Route path="/javafacebookauth" element={<Javafacebookauth />} />
+            <Route path="/javagoogleauth" element={<Javagoogleauth />} />
+            <Route path="/javaimageupload" element={<Javaimageupload />} />
+            <Route path="/javajwtauth" element={<Javajwtauth />} />
+            <Route path="/javalogger" element={<Javalogger />} />
+            <Route path="/javamicroservices" element={<Javamicroservices />} />
+            <Route
+              path="/javamultiselectdropdown"
+              element={<Javamultiselectdropdown />}
+            />
+            <Route
+              path="/javaonionarchitecture"
+              element={<Javaonionarchitecture />}
+            />
+            <Route path="/javapagination" element={<Javapagination />} />
+            <Route path="/javaradiobutton" element={<Javaradiobutton />} />
+            <Route path="/javasearching" element={<Javasearching />} />
+            <Route path="/javaquestions" element={<Javaquestions />} /> */}
+            {/* <Route path="/nodeprojectsetup" element={<Nodeprojectsetup />} />
+            <Route path="/nodelanguage" element={<Nodelanguages />} />
+            <Route path="/nodecountry" element={<Nodecountry />} />
+            <Route path="/nodedistrict" element={<Nodedistrict />} />
+            <Route path="/nodecheckbox" element={<Nodecheckbox />} />
+            <Route path="/nodestate" element={<Nodestate />} />
+            <Route path="/nodefacebookauth" element={<Nodefacebookauth />} />
+            <Route path="/nodegoogleauth" element={<Nodegoogleauth />} />
+            <Route path="/nodeimageupload" element={<Nodeimageupload />} />
+            <Route path="/nodejwtauth" element={<Nodejwtauth />} />
+            <Route path="/nodelogger" element={<Nodelogger />} />
+            <Route path="/nodemicroservices" element={<Nodemicroservices />} />
+            <Route
+              path="/nodemultiselectdropdown"
+              element={<Nodemultiselectdropdown />}
+            />
+            <Route path="/nodepagination" element={<Nodepagination />} />
+            <Route path="/noderadiobutton" element={<Noderadiobutton />} />
+            <Route path="/nodesearching" element={<Nodesearching />} />
+            <Route path="/nodequestions" element={<Nodequestions />} /> */}
+            <Route path="/sqlcrud" element={<Sqlcrud />} />
+            <Route path="/sqljoins" element={<Sqljoins />} />
+            <Route
+              path="/sqlstoredprocedure"
+              element={<Sqlstoredprocedure />}
+            />
+            <Route path="/sqlfunctions" element={<Sqlfunctions />} />
+            <Route path="/sqlacid" element={<Sqlacid />} />
+            <Route path="/sqlindexing" element={<Sqlindexing />} />
+            <Route path="/sqlnormalization" element={<Sqlnormalization />} />
+            <Route
+              path="/sqlqueriescommands"
+              element={<Sqlqueriescommands />}
+            />
+            <Route path="/sqlprofiler" element={<Sqlprofiler />} />
+            <Route path="/sqltrigger" element={<Sqltrigger />} />
+            <Route path="/sqlcursor" element={<Sqlcursor />} />
+            <Route path="/sqlquestions" element={<Sqlquestions />} />
+            <Route path="/awsaccountsetup" element={<Awsaccountsetup />} />
+            <Route path="/awsiam" element={<Awsiam />} />
+            <Route path="/awsectwoinstance" element={<Awsectwoinstance />} />
+            <Route path="/awsthreebucket" element={<Awsthreebucket />} />
+            <Route path="/awslambda" element={<Awslambda />} />
+            <Route path="/awsdynamodb" element={<Awsdynamodb />} />
+            <Route path="/awsvpc" element={<Awsvpc />} />
+            <Route path="/awscloudwatch" element={<Awscloudwatch />} />
+            <Route path="/awsquestions" element={<Awsquestions />} />
+
+            {/* <Route path="/azureaccountsetup" element={<Azureaccountsetup />} />
+            <Route path="/azureblobstorage" element={<Azureblobstorage />} />
+            <Route path="/azurefuncions" element={<Azurefuncions />} />
+            <Route path="/azureappinsight" element={<Azureappinsight />} />
+            <Route path="/azurecosmosdb" element={<Azurecosmosdb />} />
+            <Route
+              path="/azurevirtualmachines"
+              element={<Azurevirtualmachines />}
+            />
+            <Route path="/azureaks" element={<Azureaks />} />
+            <Route path="/azuresql" element={<Azuresql />} />
+            <Route path="/azuremonitor" element={<Azuremonitor />} />
+            <Route path="/azurerbac" element={<Azurerbac />} />
+            <Route path="/azurequestions" element={<Azurequestions />} /> */}
+            <Route path="/amplify" element={<Amplify />} />
+            <Route
+              path="/cicdpipelinesreact"
+              element={<CicdpipelinesReact />}
+            />
+            <Route path="/cicdpipelinesnext" element={<CicdpipelinesNext />} />
+            <Route path="/cicdpipelinesnode" element={<CicdpipelinesNode />} />
+            <Route
+              path="/cicdpipelinesnetcore"
+              element={<CicdpipelinesNetCore />}
+            />
+            <Route path="/jenkins" element={<Jenkins />} />
+            <Route path="/docker" element={<Docker />} />
+            <Route path="/kubernetes" element={<Kubernetes />} />
+            <Route path="/ansible" element={<Ansible />} />
+            <Route path="/terraform" element={<Terraform />} />
+            <Route path="/monitoring" element={<Monitoring />} />
+            <Route path="/github" element={<Github />} />
+            <Route path="/devopsquestions" element={<Devopsquestions />} />
+            <Route path="/reactprojectsetup" element={<Reactprojectsetup />} />
+            <Route path="/reactlanguages" element={<Reactlanguages />} />
+            <Route path="/reactcountry" element={<Reactcountry />} />
+            <Route path="/reactstate" element={<Reactstate />} />
+            <Route path="/reactdistrict" element={<Reactdistrict />} />
+            <Route
+              path="/reactmultiselectdropdown"
+              element={<Reactmultiselectdropdown />}
+            />
+            <Route path="/reactradiobutton" element={<Reactradiobutton />} />
+            <Route path="/reactcheckbox" element={<Reactcheckbox />} />
+            <Route path="/reactimageupload" element={<Reactimageupload />} />
+            <Route path="/reactsearching" element={<Reactsearching />} />
+            <Route path="/reactpagination" element={<Reactpagination />} />
+            <Route path="/reactjwtauth" element={<Reactjwtauth />} />
+            <Route path="/reactlocalstorage" element={<Reactlocalstorage />} />
+            <Route path="/reactzustand" element={<Reactzustand />} />
+            <Route path="/reactredux" element={<Reactredux />} />
+            <Route path="/reactreducer" element={<Reactreducer />} />
+            <Route path="/reactquestions" element={<Reactquestions />} />
+            {/* <Route path="/nextprojectsetup" element={<Nextprojectsetup />} />
+            <Route path="/nextlanguages" element={<Nextlanguages />} />
+            <Route path="/nextcountry" element={<Nextcountry />} />
+            <Route path="/nextstate" element={<Nextstate />} />
+            <Route path="/nextdistrict" element={<Nextdistrict />} />
+            <Route
+              path="/nextmultiselectdropdown"
+              element={<Nextmultiselectdropdown />}
+            />
+            <Route path="/nextradiobutton" element={<Nextradiobutton />} />
+            <Route path="/nextcheckbox" element={<Nextcheckbox />} />
+            <Route path="/nextsearching" element={<Nextsearching />} />
+            <Route path="/nextpagination" element={<Nextpagination />} />
+            <Route path="/nextjwtauth" element={<Nextjwtauth />} />
+            <Route path="/nextlocalstorage" element={<Nextlocalstorage />} />
+            <Route path="/nextimageupload" element={<Nextimageupload />} />
+            <Route path="/nextzustand" element={<Nextzustand />} />
+            <Route path="/nextredux" element={<Nextredux />} />
+            <Route path="/nextreducer" element={<Nextreducer />} />
+            <Route path="/nextquestions" element={<Nextquestions />} /> */}
+            {/* <Route
+              path="/angularprojectsetup"
+              element={<Angularprojectsetup />}
+            />
+            <Route path="/angularlanguages" element={<Angularlanguages />} />
+            <Route path="/angularcountry" element={<Angularcountry />} />
+            <Route path="/angularstate" element={<Angularstate />} />
+            <Route path="/angulardistrict" element={<Angulardistrict />} />
+            <Route
+              path="/angularmultiselectdropdown"
+              element={<Angularmultiselectdropdown />}
+            />
+            <Route
+              path="/angularradiobutton"
+              element={<Angularradiobutton />}
+            />
+            <Route path="/angularcheckbox" element={<Angularcheckbox />} />
+            <Route
+              path="/angularimageupload"
+              element={<Angularimageupload />}
+            />
+            <Route path="/angularsearching" element={<Angularsearching />} />
+            <Route path="/angularpagination" element={<Angularpagination />} />
+            <Route path="/angularjwtauth" element={<Angularjwtauth />} />
+            <Route
+              path="/angularlocalstorage"
+              element={<Angularlocalstorage />}
+            />
+            <Route path="/angularquestions" element={<Angularquestions />} />{" "}
+            */}
+          </Routes>
+        </div>
+      </div>
+    </>
   );
 }
 
