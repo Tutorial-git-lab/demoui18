@@ -100,6 +100,85 @@ import Reactzustand from "./React/Reactzustand";
 import Reactredux from "./React/Reactredux";
 import Reactreducer from "./React/Reactreducer";
 import Reactquestions from "./React/Reactquestions";
+import Languages from "./Fullstack/Languages";
+import Country from "./Fullstack/Country";
+import State from "./Fullstack/State";
+import District from "./Fullstack/District";
+import RadioButton from "./Fullstack/RadioButton";
+import Checkbox from "./Fullstack/Checkbox";
+import MultiselectDropdown from "./Fullstack/MultiselectDropdown";
+import ImageUpload from "./Fullstack/ImageUpload";
+import Exportcsv from "./Fullstack/Exportcsv";
+import Authentication from "./Fullstack/Authentication";
+import { Pagination } from "react-bootstrap";
+import Searching from "./Fullstack/Searching";
+import Javaprojectsetup from "./Java/Javaprojectsetup";
+import Javalanguages from "./Java/Javalanguages";
+import Javadistrict from "./Java/Javadistrict";
+import Javacheckbox from "./Java/Javacheckbox";
+import Javaimageupload from "./Java/Javaimageupload";
+import Javagoogleauth from "./Java/Javagoogleauth";
+import Javastate from "./Java/Javastate";
+import Javacqrsdesignpattern from "./Java/Javacqrsdesignpattern";
+import Javacountry from "./Java/Javacountry";
+import Javalogger from "./Java/Javalogger";
+import Javamicroservices from "./Java/Javamicroservices";
+import Javamultiselectdropdown from "./Java/Javamultiselectdropdown";
+import Javaonionarchitecture from "./Java/Javaonionarchitecture";
+import Javapagination from "./Java/Javapagination";
+import Javaradiobutton from "./Java/Javaradiobutton";
+import Javasearching from "./Java/Javasearching";
+import Javanetquestions from "./Java/Javaquestions";
+import Nodeprojectsetup from "./Node/Nodeprojectsetup";
+import Nodelanguages from "./Node/Nodelanguages";
+import Nodecountry from "./Node/Nodecountry";
+import Nodedistrict from "./Node/Nodedistrict";
+import Nodecheckbox from "./Node/Nodecheckbox";
+import Nodestate from "./Node/Nodestate";
+import Nodefacebookauth from "./Node/Nodefacebookauth";
+import Nodegoogleauth from "./Node/Nodegoogleauth";
+import Nodeimageupload from "./Node/Nodeimageupload";
+import Nodejwtauth from "./Node/Nodejwtauth";
+import Nodelogger from "./Node/Nodelogger";
+import Nodemicroservices from "./Node/Nodemicroservices";
+import Nodemultiselectdropdown from "./Node/Nodemultiselectdropdown";
+import Nodepagination from "./Node/Nodepagination";
+import Noderadiobutton from "./Node/Noderadiobutton";
+import Nodesearching from "./Node/Nodesearching";
+import Nodequestions from "./Node/Nodequestions";
+import NextProjectSetup from "./Next/Nextprojectsetup";
+import Nextlanguages from "./Next/Nextlanguages";
+import Nextcountry from "./Next/Nextcountry";
+import Nextstate from "./Next/Nextstate";
+import Nextdistrict from "./Next/Nextdistrict";
+import Nextmultiselectdropdown from "./Next/Nextmultiselectdropdown";
+import Nextradiobutton from "./Next/Nextradiobutton";
+import Nextcheckbox from "./Next/Nextcheckbox";
+import Nextsearching from "./Next/Nextsearching";
+import Nextjwtauth from "./Next/Nextjwtauth";
+import Nextlocalstorage from "./Next/Nextlocalstorage";
+import Nextimageupload from "./Next/Nextimageupload";
+import Nextzustand from "./Next/Nextzustand";
+import Nextredux from "./Next/Nextredux";
+import Nextreducer from "./Next/Nextreducer";
+import Nextquestions from "./Next/Nextquestions";
+import Angularlanguages from "./Angular/Angularlanguages";
+import Angularprojectsetup from "./Angular/Angularprojectsetup";
+import Angularcountry from "./Angular/Angularcountry";
+import Angularstate from "./Angular/Angularstate";
+import Angulardistrict from "./Angular/Angulardistrict";
+import Angularmultiselectdropdown from "./Angular/Angularmultiselectdropdown";
+import Angularradiobutton from "./Angular/Angularradiobutton";
+import Angularimageupload from "./Angular/Angularimageupload";
+import Angularsearching from "./Angular/Angularsearching";
+import Angularpagination from "./Angular/Angularpagination";
+import Angularjwtauth from "./Angular/Angularjwtauth";
+import Angularlocalstorage from "./Angular/Angularlocalstorage";
+import Angularquestions from "./Angular/Angularquestions";
+import Javajwtauth from "./Java/Javajwtauth";
+import Nextpagination from "./Next/Nextpagination";
+import Angularcheckbox from "./Angular/Angularcheckbox";
+import Javafacebookauth from "./Java/Javafacebookauth";
 
 function App() {
   const [activeMenu, setActiveMenu] = useState("Fullstack");
@@ -159,6 +238,22 @@ function App() {
               path="/smartcaregiverproject"
               element={<SmartCaregiverProject />}
             /> */}
+            {/* Fulstack */}
+            <Route path="/language" element={<Languages />} />
+            <Route path="/country" element={<Country />} />
+            <Route path="/state" element={<State />} />
+            <Route path="/district" element={<District />} />
+            <Route path="/radiobutton" element={<RadioButton />} />
+            <Route path="/checkbox" element={<Checkbox />} />
+            <Route
+              path="/multiselectdropdown"
+              element={<MultiselectDropdown />}
+            />
+            <Route path="/imageupload" element={<ImageUpload />} />
+            <Route path="/exportcsv" element={<Exportcsv />} />
+            <Route path="/authentication" element={<Authentication />} />
+            <Route path="/pagination" element={<Pagination />} />
+            <Route path="/searching" element={<Searching />} />
             {/* Fulstack Static */}
             <Route path="/languagestatic" element={<LanguagesStatic />} />
             <Route path="/countrystatic" element={<CountryStatic />} />
@@ -223,7 +318,7 @@ function App() {
             <Route path="/selectionsort" element={<Selectionsort />}></Route>
             <Route path="/linkedlist" element={<Linkedlist />} />
             <Route path="/dsaquestions" element={<Dsaquestions />} />
-            {/* <Route path="/javaprojectsetup" element={<Javaprojectsetup />} />
+            <Route path="/javaprojectsetup" element={<Javaprojectsetup />} />
             <Route path="/javalanguage" element={<Javalanguages />} />
             <Route path="/javacountry" element={<Javacountry />} />
             <Route path="/javadistrict" element={<Javadistrict />} />
@@ -250,8 +345,8 @@ function App() {
             <Route path="/javapagination" element={<Javapagination />} />
             <Route path="/javaradiobutton" element={<Javaradiobutton />} />
             <Route path="/javasearching" element={<Javasearching />} />
-            <Route path="/javaquestions" element={<Javaquestions />} /> */}
-            {/* <Route path="/nodeprojectsetup" element={<Nodeprojectsetup />} />
+            <Route path="/javaquestions" element={<Javanetquestions />} />
+            <Route path="/nodeprojectsetup" element={<Nodeprojectsetup />} />
             <Route path="/nodelanguage" element={<Nodelanguages />} />
             <Route path="/nodecountry" element={<Nodecountry />} />
             <Route path="/nodedistrict" element={<Nodedistrict />} />
@@ -270,7 +365,7 @@ function App() {
             <Route path="/nodepagination" element={<Nodepagination />} />
             <Route path="/noderadiobutton" element={<Noderadiobutton />} />
             <Route path="/nodesearching" element={<Nodesearching />} />
-            <Route path="/nodequestions" element={<Nodequestions />} /> */}
+            <Route path="/nodequestions" element={<Nodequestions />} />
             <Route path="/sqlcrud" element={<Sqlcrud />} />
             <Route path="/sqljoins" element={<Sqljoins />} />
             <Route
@@ -298,7 +393,6 @@ function App() {
             <Route path="/awsvpc" element={<Awsvpc />} />
             <Route path="/awscloudwatch" element={<Awscloudwatch />} />
             <Route path="/awsquestions" element={<Awsquestions />} />
-
             {/* <Route path="/azureaccountsetup" element={<Azureaccountsetup />} />
             <Route path="/azureblobstorage" element={<Azureblobstorage />} />
             <Route path="/azurefuncions" element={<Azurefuncions />} />
@@ -352,7 +446,7 @@ function App() {
             <Route path="/reactredux" element={<Reactredux />} />
             <Route path="/reactreducer" element={<Reactreducer />} />
             <Route path="/reactquestions" element={<Reactquestions />} />
-            {/* <Route path="/nextprojectsetup" element={<Nextprojectsetup />} />
+            <Route path="/nextprojectsetup" element={<NextProjectSetup />} />
             <Route path="/nextlanguages" element={<Nextlanguages />} />
             <Route path="/nextcountry" element={<Nextcountry />} />
             <Route path="/nextstate" element={<Nextstate />} />
@@ -371,8 +465,8 @@ function App() {
             <Route path="/nextzustand" element={<Nextzustand />} />
             <Route path="/nextredux" element={<Nextredux />} />
             <Route path="/nextreducer" element={<Nextreducer />} />
-            <Route path="/nextquestions" element={<Nextquestions />} /> */}
-            {/* <Route
+            <Route path="/nextquestions" element={<Nextquestions />} />
+            <Route
               path="/angularprojectsetup"
               element={<Angularprojectsetup />}
             />
@@ -401,7 +495,6 @@ function App() {
               element={<Angularlocalstorage />}
             />
             <Route path="/angularquestions" element={<Angularquestions />} />{" "}
-            */}
           </Routes>
         </div>
       </div>

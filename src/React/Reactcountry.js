@@ -1,45 +1,65 @@
-import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { FaBook, FaLink, FaCode, FaCheckCircle } from "react-icons/fa";
 
 function Reactcountry() {
-  return (
-    <div className="bg-light min-vh-100 py-5">
-      <div className="container">
-        {/* Page Header */}
-        <div className="text-center mb-5">
-          <h1 className="fw-bold text-primary">🌍 CRUD Operation - React</h1>
-          <p className="text-muted fs-5">
-            Learn step by step how to build a <b>React CRUD App</b> with Axios,
-            SweetAlert2 & Bootstrap 🚀
-          </p>
-        </div>
+  const sectionHeaderStyle = {
+    borderBottom: "2px solid #007bff",
+    paddingBottom: "5px",
+    marginBottom: "15px",
+    fontSize: "1.2rem",
+    fontWeight: "bold",
+    color: "#007bff",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+  };
 
-        {/* Step Cards */}
-        <StepCard icon={<FaBook />} title="Step 1: State and Base URL">
-          <CodeBlock>
-            {`const [countries, setCountries] = useState([]);
+  return (
+    <div
+      style={{
+        backgroundColor: "#f8f9fa",
+        minHeight: "100vh",
+        padding: "40px 20px",
+      }}
+    >
+      <div className="container bg-white p-5 shadow-sm rounded">
+        <h1 className="fw-bold mb-5 text-primary text-center">
+          CRUD Operation - React
+        </h1>
+
+        {/* Step 1: State and Base URL */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaBook /> Step 1: State and Base URL
+          </div>
+          <pre
+            style={preStyle}
+          >{`const [countries, setCountries] = useState([]);
 const [id, setId] = useState(0);
 const [name, setName] = useState("");
-const baseUrl = \`\${process.env.REACT_APP_BASE_URL}/Countries\`;`}
-          </CodeBlock>
-        </StepCard>
+const baseUrl = \`\${process.env.REACT_APP_BASE_URL}/Countries\`;`}</pre>
+        </section>
 
-        <StepCard icon={<FaLink />} title="Step 2: Load Countries from API">
-          <CodeBlock>
-            {`useEffect(() => {
+        {/* Step 2: Load Countries */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaLink /> Step 2: Load Countries from API
+          </div>
+          <pre style={preStyle}>{`useEffect(() => {
   loadCountries();
 }, []);
 
 const loadCountries = () => {
   axios.get(baseUrl).then((res) => setCountries(res.data));
-};`}
-          </CodeBlock>
-        </StepCard>
+};`}</pre>
+        </section>
 
-        <StepCard icon={<FaCheckCircle />} title="Step 3: Toast Notifications">
-          <CodeBlock>
-            {`const toast = (icon, title) => {
+        {/* Step 3: Toast Notifications */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaCheckCircle /> Step 3: Toast Notifications
+          </div>
+          <pre style={preStyle}>{`const toast = (icon, title) => {
   Swal.fire({
     toast: true,
     position: "top-end",
@@ -49,13 +69,15 @@ const loadCountries = () => {
     timer: 2000,
     timerProgressBar: true
   });
-};`}
-          </CodeBlock>
-        </StepCard>
+};`}</pre>
+        </section>
 
-        <StepCard icon={<FaCode />} title="Step 4: Add or Update Country">
-          <CodeBlock>
-            {`const handleSave = () => {
+        {/* Step 4: Save / Update Country */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaCode /> Step 4: Add or Update Country
+          </div>
+          <pre style={preStyle}>{`const handleSave = () => {
   const data = { id, name };
 
   if (!name.trim()) {
@@ -76,22 +98,26 @@ const loadCountries = () => {
       loadCountries();
     });
   }
-};`}
-          </CodeBlock>
-        </StepCard>
+};`}</pre>
+        </section>
 
-        <StepCard icon={<FaBook />} title="Step 5: Edit Country">
-          <CodeBlock>
-            {`const handleEdit = (country) => {
+        {/* Step 5: Edit Country */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaBook /> Step 5: Edit Country
+          </div>
+          <pre style={preStyle}>{`const handleEdit = (country) => {
   setId(country.id);
   setName(country.name);
-};`}
-          </CodeBlock>
-        </StepCard>
+};`}</pre>
+        </section>
 
-        <StepCard icon={<FaLink />} title="Step 6: Delete Country">
-          <CodeBlock>
-            {`const handleDelete = (countryId) => {
+        {/* Step 6: Delete Country */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaLink /> Step 6: Delete Country
+          </div>
+          <pre style={preStyle}>{`const handleDelete = (countryId) => {
   Swal.fire({
     title: "Delete country?",
     text: "This cannot be undone!",
@@ -108,45 +134,42 @@ const loadCountries = () => {
       });
     }
   });
-};`}
-          </CodeBlock>
-        </StepCard>
+};`}</pre>
+        </section>
 
-        <StepCard icon={<FaCheckCircle />} title="Step 7: Reset Form">
-          <CodeBlock>
-            {`const resetForm = () => {
+        {/* Step 7: Reset Form */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaCheckCircle /> Step 7: Reset Form
+          </div>
+          <pre style={preStyle}>{`const resetForm = () => {
   setId(0);
   setName("");
-};`}
-          </CodeBlock>
-        </StepCard>
+};`}</pre>
+        </section>
 
-        <StepCard icon={<FaCode />} title="Step 8: Component JSX">
-          <CodeBlock>
-            {`<div className="container mt-4">
-  <h2 className="text-success mb-3">Manage Countries</h2>
+        {/* Step 8: Component JSX */}
+        <section className="mb-5">
+          <div style={sectionHeaderStyle}>
+            <FaCode /> Step 8: Component JSX
+          </div>
+          <pre style={preStyle}>{`<div className="container mt-4">
+  <h2>Manage Countries</h2>
 
   <div className="mb-3">
-    <input type="text" value={name} 
-      onChange={(e) => setName(e.target.value)} 
-      className="form-control" 
-      placeholder="Enter Country Name"/>
+    <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
   </div>
 
   <div className="mb-4">
-    <button className="btn btn-primary me-2" onClick={handleSave}>
-      Save Country
-    </button>
-    <button className="btn btn-secondary" onClick={resetForm}>
-      Reset
-    </button>
+    <button className="btn btn-primary me-2" onClick={handleSave}>Save Country</button>
+    <button className="btn btn-secondary" onClick={resetForm}>Reset</button>
   </div>
 
-  <table className="table table-bordered table-hover shadow-sm">
-    <thead className="table-primary">
+  <table className="table table-bordered table-striped">
+    <thead className="table-light">
       <tr>
-        <th>ID</th>
-        <th>Country Name</th>
+        <th>Id</th>
+        <th>Name</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -156,64 +179,51 @@ const loadCountries = () => {
           <td>{c.id}</td>
           <td>{c.name}</td>
           <td>
-            <button className="btn btn-sm btn-warning me-2" 
-              onClick={() => handleEdit(c)}>
-              Edit
-            </button>
-            <button className="btn btn-sm btn-danger" 
-              onClick={() => handleDelete(c.id)}>
-              Delete
-            </button>
+              <button onClick={() => handleEdit(c)}>Edit</button>
+              <button onClick={() => handleDelete(c.id)}>Delete</button>
           </td>
         </tr>
       ))}
     </tbody>
   </table>
-</div>`}
-          </CodeBlock>
-        </StepCard>
+</div>`}</pre>
+        </section>
 
-        <StepCard icon={<FaBook />} title="Step 9: Summary">
-          <ul className="list-group list-group-flush">
-            <li className="list-group-item">
-              ✅ CRUD with Axios (GET, POST, PUT, DELETE)
+        {/* Step 9: Summary */}
+        <section>
+          <div style={sectionHeaderStyle}>
+            <FaBook /> Step 9: Summary
+          </div>
+          <ul style={{ fontSize: "1.1rem", lineHeight: "1.6" }}>
+            <li>✅ Full CRUD operations with Axios (GET, POST, PUT, DELETE)</li>
+            <li>
+              🟡 SweetAlert2 used for toast notifications and delete
+              confirmation
             </li>
-            <li className="list-group-item">
-              🟡 SweetAlert2 for Toasts & Confirmations
+            <li>📝 Form handling with controlled components</li>
+            <li>
+              📋 Dynamic table rendering of countries with Edit & Delete actions
             </li>
-            <li className="list-group-item">📝 Controlled Form Inputs</li>
-            <li className="list-group-item">
-              📋 Dynamic Table with Edit & Delete
-            </li>
-            <li className="list-group-item">
-              🆔 Uses only <code>Id</code> & <code>Name</code>
+            <li>
+              🆔 Only <code>Id</code> and <code>Name</code> fields are used
             </li>
           </ul>
-        </StepCard>
+        </section>
       </div>
     </div>
   );
 }
 
-// Reusable Step Card
-function StepCard({ icon, title, children }) {
-  return (
-    <div className="card mb-4 shadow rounded-3">
-      <div className="card-header bg-white text-primary fw-bold d-flex align-items-center gap-2">
-        <span className="fs-4">{icon}</span> {title}
-      </div>
-      <div className="card-body">{children}</div>
-    </div>
-  );
-}
-
-// Reusable CodeBlock
-function CodeBlock({ children }) {
-  return (
-    <pre className="bg-dark text-white p-3 rounded shadow-sm overflow-auto">
-      <code>{children}</code>
-    </pre>
-  );
-}
+// Shared preStyle for all code blocks
+const preStyle = {
+  backgroundColor: "#f1f3f5",
+  fontFamily: "monospace",
+  fontSize: "0.95rem",
+  border: "1px solid #dee2e6",
+  padding: "15px",
+  borderRadius: "5px",
+  overflowX: "auto",
+  whiteSpace: "pre",
+};
 
 export default Reactcountry;
